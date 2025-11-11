@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WISE EXCHANGE RECEIPT GENERATOR</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>WISE EXCHANGE TRADING LIMITED</h1>
+      <p class="subtitle">
+        Create professional crypto-fiat transaction receipts
+      </p>
+
+      <!-- Business Info -->
+      <section class="section">
+        <h2>Business Information</h2>
+        <label>Business Name</label>
+        <input
+          type="text"
+          id="businessName"
+          placeholder="Enter your business name or exchange name"
+        />
+
+        <label>Business Logo</label>
+        <input type="file" id="watermarkUpload" accept="image/*" />
+      </section>
+
+      <!-- Customer Info -->
+      <section class="section">
+        <h2>Customer Details</h2>
+        <input type="text" id="customerName" placeholder="Customer Name" />
+        <input
+          type="text"
+          id="bankName"
+          placeholder="Bank Name (if applicable)"
+        />
+        <input type="text" id="accountNumber" placeholder="Account Number" />
+        <input
+          type="text"
+          id="receiversAddress"
+          placeholder="Receiver's Wallet / Crypto Address"
+        />
+      </section>
+
+      <!-- Transaction Info -->
+      <section class="section">
+        <h2>Transaction Details</h2>
+
+        <label>Transaction Type</label>
+        <select id="tradeType">
+          <option value="fiat-to-crypto">Fiat → Crypto</option>
+          <option value="crypto-to-fiat">Crypto → Fiat</option>
+        </select>
+
+        <label>Asset</label>
+        <select id="asset">
+          <option value="BTC">Bitcoin (BTC)</option>
+          <option value="ETH">Ethereum (ETH)</option>
+          <option value="BNB">Binance Coin (BNB)</option>
+          <option value="USDT">Tether (USDT)</option>
+          <option value="SOL">Solana (SOL)</option>
+          <option value="XRP">Ripple (XRP)</option>
+          <option value="ADA">Cardano (ADA)</option>
+          <option value="LTC">Litecoin (LTC)</option>
+          <option value="Other">Other (type manually)</option>
+        </select>
+
+        <input
+          type="text"
+          id="customAsset"
+          placeholder="Enter custom asset name"
+          style="display: none"
+        />
+
+        <input type="text" id="amountSent" placeholder="Amount Sent" />
+        <input
+          type="text"
+          id="amountReceived"
+          placeholder="Amount Received (₦)"
+        />
+        <input
+          type="text"
+          id="exchangeRate"
+          placeholder="Exchange Rate (optional)"
+        />
+      </section>
+
+      <!-- Date and Time -->
+      <section class="section">
+        <h2>Date and Time</h2>
+        <input type="datetime-local" id="transactionDatetime" />
+        <label
+          ><input type="checkbox" id="allowBackdate" /> Allow Backdate</label
+        >
+      </section>
+
+      <!-- Footer Message -->
+      <section class="section">
+        <h2>Footer Message</h2>
+        <input
+          type="text"
+          id="footerMessage"
+          value="Thank you for trading with us!"
+        />
+      </section>
+
+      <!-- Buttons -->
+      <div class="btn-area">
+        <button id="generateReceipt">Generate Receipt</button>
+        <button id="downloadReceipt" style="display: none">
+          Download Receipt
+        </button>
+        <button id="shareReceipt" style="display: none">Share Receipt</button>
+      </div>
+
+      <!-- Receipt Preview -->
+      <div id="receiptPreview"></div>
+    </div>
+
+    <!-- 📦 html2canvas Library (Required for Download/Share) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
